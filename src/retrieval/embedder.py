@@ -49,7 +49,9 @@ class SentenceTransformerEmbedder:
         self.name = model_name
         self.batch_size = batch_size
         self._model = SentenceTransformer(model_name)
-        self.dim = int(self._model.get_sentence_embedding_dimension())
+        # Newer sentence-transformers renamed this method; support both old and new versions.
+        get_dim = getattr(self._model, "get_embedding_dimension", None) or self._model.get_sentence_embedding_dimension
+        self.dim = int(get_dim())
         self._query_prefix = self._QUERY_PREFIXES.get(model_name, "")
 
     def _encode(self, texts: Sequence[str]) -> np.ndarray:

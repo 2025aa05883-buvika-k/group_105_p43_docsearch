@@ -1,0 +1,23 @@
+"""Central configuration. Values come from environment variables (see .env.example)."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+try:  # optional: load a local .env file if python-dotenv is installed
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:  # pragma: no cover
+    pass
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+CHUNKS_PATH = Path(os.getenv("CHUNKS_PATH", PROJECT_ROOT / "data" / "processed" / "chunks.jsonl"))
+INDEX_DIR = Path(os.getenv("INDEX_DIR", PROJECT_ROOT / "data" / "index"))
+
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+TOP_K = int(os.getenv("TOP_K", "4"))
+# Cosine-similarity cut-off below which we treat the question as "not in the docs".
+# Calibrate with scripts/eval_retrieval.py on the REAL corpus; do not trust this default.
+MIN_SCORE = float(os.getenv("MIN_SCORE", "0.35"))

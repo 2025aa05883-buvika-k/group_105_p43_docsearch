@@ -1,0 +1,1778 @@
+{
+  "meta": {
+    "when": "2026-12-04T07:52:44",
+    "n_chunks": 14,
+    "chunks_path": "C:\\Users\\Buvika Kareke\\OneDrive\\Desktop\\Masters\\Sem-3\\Conv AI\\Assignments\\a1\\group_105_p43_docsearch\\data\\processed\\sample_chunks.jsonl",
+    "queries_path": "C:\\Users\\Buvika Kareke\\OneDrive\\Desktop\\Masters\\Sem-3\\Conv AI\\Assignments\\a1\\group_105_p43_docsearch\\eval\\retrieval_queries.sample.json"
+  },
+  "results": {
+    "sentence-transformers/all-MiniLM-L6-v2 (heading-prefix=on)": {
+      "n_in_scope": 10,
+      "n_out_of_scope": 4,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "mrr": 1.0,
+      "in_scope_score_min": 0.4858067035675049,
+      "out_of_scope_score_max": 0.2850756049156189,
+      "sweep": [
+        {
+          "threshold": 0.0,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.02,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.04,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.06,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.08,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.25,
+          "balanced_acc": 0.625
+        },
+        {
+          "threshold": 0.1,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.12,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.14,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.16,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.18,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.2,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.22,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.24,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.26,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.28,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.3,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.32,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.34,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.36,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.38,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.4,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.42,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.44,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.46,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.48,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.52,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.54,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.56,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.58,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.6,
+          "in_scope_answered": 0.8,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.9
+        },
+        {
+          "threshold": 0.62,
+          "in_scope_answered": 0.7,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.85
+        },
+        {
+          "threshold": 0.64,
+          "in_scope_answered": 0.7,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.85
+        },
+        {
+          "threshold": 0.66,
+          "in_scope_answered": 0.7,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.85
+        },
+        {
+          "threshold": 0.68,
+          "in_scope_answered": 0.6,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.8
+        },
+        {
+          "threshold": 0.7,
+          "in_scope_answered": 0.4,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.7
+        },
+        {
+          "threshold": 0.72,
+          "in_scope_answered": 0.3,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.65
+        },
+        {
+          "threshold": 0.74,
+          "in_scope_answered": 0.2,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.6
+        },
+        {
+          "threshold": 0.76,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.78,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.8,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.82,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.84,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.86,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.88,
+          "in_scope_answered": 0.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.9,
+          "in_scope_answered": 0.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.5
+        }
+      ],
+      "best_threshold": {
+        "threshold": 0.3,
+        "in_scope_answered": 1.0,
+        "out_of_scope_rejected": 1.0,
+        "balanced_acc": 1.0
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "query": "I keep getting 401 unauthorized when calling the API",
+          "in_scope": true,
+          "gold": [
+            "auth.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#002",
+          "top_score": 0.751450777053833
+        },
+        {
+          "id": "Q02",
+          "query": "My key works for reading but I cannot create a job, I get 403",
+          "in_scope": true,
+          "gold": [
+            "auth.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#003",
+          "top_score": 0.7171813249588013
+        },
+        {
+          "id": "Q03",
+          "query": "How many requests per minute am I allowed to send?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#001",
+          "top_score": 0.6801701188087463
+        },
+        {
+          "id": "Q04",
+          "query": "What should I do after receiving a 429 error?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.4858067035675049
+        },
+        {
+          "id": "Q05",
+          "query": "My job never leaves the pending state",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#002",
+          "top_score": 0.6026661396026611
+        },
+        {
+          "id": "Q06",
+          "query": "Submitting a big payload gives a gateway timeout",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#003",
+          "top_score": 0.72266685962677
+        },
+        {
+          "id": "Q07",
+          "query": "How do I avoid duplicate jobs when my client retries?",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#004"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#004",
+          "top_score": 0.5821003913879395
+        },
+        {
+          "id": "Q08",
+          "query": "My webhook endpoint is not receiving any events",
+          "in_scope": true,
+          "gold": [
+            "webhooks.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "webhooks.md#002",
+          "top_score": 0.6833612322807312
+        },
+        {
+          "id": "Q09",
+          "query": "pip install gives a CERTIFICATE_VERIFY_FAILED error",
+          "in_scope": true,
+          "gold": [
+            "install.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "install.md#002",
+          "top_score": 0.8650137186050415
+        },
+        {
+          "id": "Q10",
+          "query": "How do I get the next page of results from a list endpoint?",
+          "in_scope": true,
+          "gold": [
+            "pagination.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "pagination.md#001",
+          "top_score": 0.6761058568954468
+        },
+        {
+          "id": "N01",
+          "query": "What is a good recipe for chocolate cake?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.062283433973789215
+        },
+        {
+          "id": "N02",
+          "query": "Who won the football world cup in 2018?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "jobs.md#004",
+          "top_score": 0.09857308864593506
+        },
+        {
+          "id": "N03",
+          "query": "How do I configure Kubernetes ingress with TLS?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "webhooks.md#001",
+          "top_score": 0.2850756049156189
+        },
+        {
+          "id": "N04",
+          "query": "Explain how to reset my laptop BIOS password",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "auth.md#002",
+          "top_score": 0.17924316227436066
+        }
+      ]
+    },
+    "sentence-transformers/all-MiniLM-L6-v2 (heading-prefix=off)": {
+      "n_in_scope": 10,
+      "n_out_of_scope": 4,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "mrr": 1.0,
+      "in_scope_score_min": 0.6162210702896118,
+      "out_of_scope_score_max": 0.2632176876068115,
+      "sweep": [
+        {
+          "threshold": 0.0,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.02,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.04,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.06,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.08,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.25,
+          "balanced_acc": 0.625
+        },
+        {
+          "threshold": 0.1,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.12,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.14,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.16,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.18,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.2,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.22,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.24,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.26,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.28,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.3,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.32,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.34,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.36,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.38,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.4,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.42,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.44,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.46,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.48,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.52,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.54,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.56,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.58,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.6,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.62,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.64,
+          "in_scope_answered": 0.8,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.9
+        },
+        {
+          "threshold": 0.66,
+          "in_scope_answered": 0.7,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.85
+        },
+        {
+          "threshold": 0.68,
+          "in_scope_answered": 0.7,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.85
+        },
+        {
+          "threshold": 0.7,
+          "in_scope_answered": 0.5,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.72,
+          "in_scope_answered": 0.4,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.7
+        },
+        {
+          "threshold": 0.74,
+          "in_scope_answered": 0.3,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.65
+        },
+        {
+          "threshold": 0.76,
+          "in_scope_answered": 0.2,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.6
+        },
+        {
+          "threshold": 0.78,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.8,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.82,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.84,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.86,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.88,
+          "in_scope_answered": 0.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.9,
+          "in_scope_answered": 0.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.5
+        }
+      ],
+      "best_threshold": {
+        "threshold": 0.28,
+        "in_scope_answered": 1.0,
+        "out_of_scope_rejected": 1.0,
+        "balanced_acc": 1.0
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "query": "I keep getting 401 unauthorized when calling the API",
+          "in_scope": true,
+          "gold": [
+            "auth.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#002",
+          "top_score": 0.7696328163146973
+        },
+        {
+          "id": "Q02",
+          "query": "My key works for reading but I cannot create a job, I get 403",
+          "in_scope": true,
+          "gold": [
+            "auth.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#003",
+          "top_score": 0.6871952414512634
+        },
+        {
+          "id": "Q03",
+          "query": "How many requests per minute am I allowed to send?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#001",
+          "top_score": 0.6816117763519287
+        },
+        {
+          "id": "Q04",
+          "query": "What should I do after receiving a 429 error?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.6245509386062622
+        },
+        {
+          "id": "Q05",
+          "query": "My job never leaves the pending state",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#002",
+          "top_score": 0.6414650678634644
+        },
+        {
+          "id": "Q06",
+          "query": "Submitting a big payload gives a gateway timeout",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#003",
+          "top_score": 0.7429131865501404
+        },
+        {
+          "id": "Q07",
+          "query": "How do I avoid duplicate jobs when my client retries?",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#004"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#004",
+          "top_score": 0.6162210702896118
+        },
+        {
+          "id": "Q08",
+          "query": "My webhook endpoint is not receiving any events",
+          "in_scope": true,
+          "gold": [
+            "webhooks.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "webhooks.md#002",
+          "top_score": 0.7118377685546875
+        },
+        {
+          "id": "Q09",
+          "query": "pip install gives a CERTIFICATE_VERIFY_FAILED error",
+          "in_scope": true,
+          "gold": [
+            "install.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "install.md#002",
+          "top_score": 0.8606604337692261
+        },
+        {
+          "id": "Q10",
+          "query": "How do I get the next page of results from a list endpoint?",
+          "in_scope": true,
+          "gold": [
+            "pagination.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "pagination.md#001",
+          "top_score": 0.7263597846031189
+        },
+        {
+          "id": "N01",
+          "query": "What is a good recipe for chocolate cake?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.06034397333860397
+        },
+        {
+          "id": "N02",
+          "query": "Who won the football world cup in 2018?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "jobs.md#004",
+          "top_score": 0.09701688587665558
+        },
+        {
+          "id": "N03",
+          "query": "How do I configure Kubernetes ingress with TLS?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "webhooks.md#001",
+          "top_score": 0.2632176876068115
+        },
+        {
+          "id": "N04",
+          "query": "Explain how to reset my laptop BIOS password",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "auth.md#002",
+          "top_score": 0.165411576628685
+        }
+      ]
+    },
+    "BAAI/bge-small-en-v1.5 (heading-prefix=on)": {
+      "n_in_scope": 10,
+      "n_out_of_scope": 4,
+      "hit@1": 0.9,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "mrr": 0.95,
+      "in_scope_score_min": 0.7301599979400635,
+      "out_of_scope_score_max": 0.5753075480461121,
+      "sweep": [
+        {
+          "threshold": 0.0,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.02,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.04,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.06,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.08,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.1,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.12,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.14,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.16,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.18,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.2,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.22,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.24,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.26,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.28,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.3,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.32,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.34,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.36,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.38,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.25,
+          "balanced_acc": 0.625
+        },
+        {
+          "threshold": 0.4,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.25,
+          "balanced_acc": 0.625
+        },
+        {
+          "threshold": 0.42,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.44,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.46,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.48,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.5,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.52,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.54,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.56,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.58,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.6,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.62,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.64,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.66,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.68,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.7,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.72,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.74,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.76,
+          "in_scope_answered": 0.8,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.9
+        },
+        {
+          "threshold": 0.78,
+          "in_scope_answered": 0.5,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.8,
+          "in_scope_answered": 0.4,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.7
+        },
+        {
+          "threshold": 0.82,
+          "in_scope_answered": 0.3,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.65
+        },
+        {
+          "threshold": 0.84,
+          "in_scope_answered": 0.2,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.6
+        },
+        {
+          "threshold": 0.86,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.88,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.9,
+          "in_scope_answered": 0.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.5
+        }
+      ],
+      "best_threshold": {
+        "threshold": 0.58,
+        "in_scope_answered": 1.0,
+        "out_of_scope_rejected": 1.0,
+        "balanced_acc": 1.0
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "query": "I keep getting 401 unauthorized when calling the API",
+          "in_scope": true,
+          "gold": [
+            "auth.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#002",
+          "top_score": 0.8307797312736511
+        },
+        {
+          "id": "Q02",
+          "query": "My key works for reading but I cannot create a job, I get 403",
+          "in_scope": true,
+          "gold": [
+            "auth.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#003",
+          "top_score": 0.8033678531646729
+        },
+        {
+          "id": "Q03",
+          "query": "How many requests per minute am I allowed to send?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#001",
+          "top_score": 0.7716128826141357
+        },
+        {
+          "id": "Q04",
+          "query": "What should I do after receiving a 429 error?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.7865650653839111
+        },
+        {
+          "id": "Q05",
+          "query": "My job never leaves the pending state",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#002",
+          "top_score": 0.7525020837783813
+        },
+        {
+          "id": "Q06",
+          "query": "Submitting a big payload gives a gateway timeout",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#003",
+          "top_score": 0.8467569351196289
+        },
+        {
+          "id": "Q07",
+          "query": "How do I avoid duplicate jobs when my client retries?",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#004"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#004",
+          "top_score": 0.7301599979400635
+        },
+        {
+          "id": "Q08",
+          "query": "My webhook endpoint is not receiving any events",
+          "in_scope": true,
+          "gold": [
+            "webhooks.md#002"
+          ],
+          "first_gold_rank": 2,
+          "top_chunk": "webhooks.md#001",
+          "top_score": 0.7643313407897949
+        },
+        {
+          "id": "Q09",
+          "query": "pip install gives a CERTIFICATE_VERIFY_FAILED error",
+          "in_scope": true,
+          "gold": [
+            "install.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "install.md#002",
+          "top_score": 0.8935734629631042
+        },
+        {
+          "id": "Q10",
+          "query": "How do I get the next page of results from a list endpoint?",
+          "in_scope": true,
+          "gold": [
+            "pagination.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "pagination.md#001",
+          "top_score": 0.7625037431716919
+        },
+        {
+          "id": "N01",
+          "query": "What is a good recipe for chocolate cake?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "jobs.md#001",
+          "top_score": 0.401895135641098
+        },
+        {
+          "id": "N02",
+          "query": "Who won the football world cup in 2018?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.37986043095588684
+        },
+        {
+          "id": "N03",
+          "query": "How do I configure Kubernetes ingress with TLS?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "install.md#002",
+          "top_score": 0.5753075480461121
+        },
+        {
+          "id": "N04",
+          "query": "Explain how to reset my laptop BIOS password",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "webhooks.md#001",
+          "top_score": 0.48256173729896545
+        }
+      ]
+    },
+    "BAAI/bge-small-en-v1.5 (heading-prefix=off)": {
+      "n_in_scope": 10,
+      "n_out_of_scope": 4,
+      "hit@1": 0.9,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "mrr": 0.95,
+      "in_scope_score_min": 0.7580972909927368,
+      "out_of_scope_score_max": 0.5695780515670776,
+      "sweep": [
+        {
+          "threshold": 0.0,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.02,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.04,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.06,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.08,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.1,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.12,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.14,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.16,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.18,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.2,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.22,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.24,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.26,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.28,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.3,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.32,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.34,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.36,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.38,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.0,
+          "balanced_acc": 0.5
+        },
+        {
+          "threshold": 0.4,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.25,
+          "balanced_acc": 0.625
+        },
+        {
+          "threshold": 0.42,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.44,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.46,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.48,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.5,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.5,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.52,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.54,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.56,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 0.75,
+          "balanced_acc": 0.875
+        },
+        {
+          "threshold": 0.58,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.6,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.62,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.64,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.66,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.68,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.7,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.72,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.74,
+          "in_scope_answered": 1.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 1.0
+        },
+        {
+          "threshold": 0.76,
+          "in_scope_answered": 0.9,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.95
+        },
+        {
+          "threshold": 0.78,
+          "in_scope_answered": 0.7,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.85
+        },
+        {
+          "threshold": 0.8,
+          "in_scope_answered": 0.5,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.82,
+          "in_scope_answered": 0.5,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.75
+        },
+        {
+          "threshold": 0.84,
+          "in_scope_answered": 0.2,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.6
+        },
+        {
+          "threshold": 0.86,
+          "in_scope_answered": 0.2,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.6
+        },
+        {
+          "threshold": 0.88,
+          "in_scope_answered": 0.1,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.55
+        },
+        {
+          "threshold": 0.9,
+          "in_scope_answered": 0.0,
+          "out_of_scope_rejected": 1.0,
+          "balanced_acc": 0.5
+        }
+      ],
+      "best_threshold": {
+        "threshold": 0.58,
+        "in_scope_answered": 1.0,
+        "out_of_scope_rejected": 1.0,
+        "balanced_acc": 1.0
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "query": "I keep getting 401 unauthorized when calling the API",
+          "in_scope": true,
+          "gold": [
+            "auth.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#002",
+          "top_score": 0.8224654793739319
+        },
+        {
+          "id": "Q02",
+          "query": "My key works for reading but I cannot create a job, I get 403",
+          "in_scope": true,
+          "gold": [
+            "auth.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "auth.md#003",
+          "top_score": 0.8334325551986694
+        },
+        {
+          "id": "Q03",
+          "query": "How many requests per minute am I allowed to send?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#001",
+          "top_score": 0.785149335861206
+        },
+        {
+          "id": "Q04",
+          "query": "What should I do after receiving a 429 error?",
+          "in_scope": true,
+          "gold": [
+            "limits.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.7895504832267761
+        },
+        {
+          "id": "Q05",
+          "query": "My job never leaves the pending state",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#002",
+          "top_score": 0.7580972909927368
+        },
+        {
+          "id": "Q06",
+          "query": "Submitting a big payload gives a gateway timeout",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#003"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#003",
+          "top_score": 0.8729732036590576
+        },
+        {
+          "id": "Q07",
+          "query": "How do I avoid duplicate jobs when my client retries?",
+          "in_scope": true,
+          "gold": [
+            "jobs.md#004"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "jobs.md#004",
+          "top_score": 0.7714171409606934
+        },
+        {
+          "id": "Q08",
+          "query": "My webhook endpoint is not receiving any events",
+          "in_scope": true,
+          "gold": [
+            "webhooks.md#002"
+          ],
+          "first_gold_rank": 2,
+          "top_chunk": "webhooks.md#001",
+          "top_score": 0.7652840614318848
+        },
+        {
+          "id": "Q09",
+          "query": "pip install gives a CERTIFICATE_VERIFY_FAILED error",
+          "in_scope": true,
+          "gold": [
+            "install.md#002"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "install.md#002",
+          "top_score": 0.8818557262420654
+        },
+        {
+          "id": "Q10",
+          "query": "How do I get the next page of results from a list endpoint?",
+          "in_scope": true,
+          "gold": [
+            "pagination.md#001"
+          ],
+          "first_gold_rank": 1,
+          "top_chunk": "pagination.md#001",
+          "top_score": 0.8248988389968872
+        },
+        {
+          "id": "N01",
+          "query": "What is a good recipe for chocolate cake?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "jobs.md#001",
+          "top_score": 0.4036698341369629
+        },
+        {
+          "id": "N02",
+          "query": "Who won the football world cup in 2018?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "pagination.md#001",
+          "top_score": 0.39664536714553833
+        },
+        {
+          "id": "N03",
+          "query": "How do I configure Kubernetes ingress with TLS?",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "install.md#002",
+          "top_score": 0.5695780515670776
+        },
+        {
+          "id": "N04",
+          "query": "Explain how to reset my laptop BIOS password",
+          "in_scope": false,
+          "gold": [],
+          "first_gold_rank": null,
+          "top_chunk": "limits.md#002",
+          "top_score": 0.5104005932807922
+        }
+      ]
+    }
+  }
+}

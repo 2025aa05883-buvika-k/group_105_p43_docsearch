@@ -1,0 +1,27 @@
+# Interface contract (agree on this first — then everyone can work in parallel)
+
+```
+Member 1  ──chunks.jsonl──▶  Member 2  ──RetrievalResult──▶  Member 3  ──answer + citations──▶  Member 4
+(ingestion)                  (index+search)                  (RAG)                               (chat loop)
+```
+
+## 1. Member 1 → Member 2: `data/processed/chunks.jsonl`
+One JSON per line: `chunk_id` (unique, stable), `text`, `source`, optional `section`, `url`. Validated by `src/common/schema.py`.
+
+## 2. Member 2 → Member 3: `Retriever.search(question) -> RetrievalResult`
+```python
+result = retriever.search("Why do I get a 401 error?", k=4)
+result.confident          # bool  - False => answer "not found in the approved documentation"
+result.relevant_hits      # hits with score >= threshold (what the LLM may use)
+result.hits               # raw top-k (debugging / evaluation)
+hit.chunk.text, hit.chunk.chunk_id, hit.chunk.citation(), hit.score, hit.rank
+result.top_score, result.threshold, result.latency_ms
+```
+Raises `InvalidQueryError` (empty/oversized/non-text query or bad k), `IndexNotFoundError`, `IndexMismatchError`.
+
+## 3. Member 4 → Member 2: the question must be STANDALONE
+`search("and on Windows?")` will retrieve garbage. The chat loop rewrites follow-ups using history first
+(e.g. "How do I fix 401 errors on Windows?") and only then calls `search()`.
+
+## 4. Member 3 → Member 4
+`answer_from_docs(result) -> str` (final text with citations, or the fixed not-found message). Exact signature to be agreed by Members 3 & 4.

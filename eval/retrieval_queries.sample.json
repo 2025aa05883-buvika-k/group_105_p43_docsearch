@@ -1,0 +1,19 @@
+{
+  "_note": "SAMPLE for the synthetic dev corpus. Replace with ~25-40 queries written against the REAL corpus: write each question WITHOUT copying the doc's wording (so the test is semantic, not keyword matching), and record the chunk_id(s) that truly answer it. Include 8-10 out-of-scope questions (in_scope=false).",
+  "queries": [
+    {"id": "Q01", "query": "I keep getting 401 unauthorized when calling the API", "relevant_chunk_ids": ["auth.md#002"], "in_scope": true},
+    {"id": "Q02", "query": "My key works for reading but I cannot create a job, I get 403", "relevant_chunk_ids": ["auth.md#003"], "in_scope": true},
+    {"id": "Q03", "query": "How many requests per minute am I allowed to send?", "relevant_chunk_ids": ["limits.md#001"], "in_scope": true},
+    {"id": "Q04", "query": "What should I do after receiving a 429 error?", "relevant_chunk_ids": ["limits.md#002"], "in_scope": true},
+    {"id": "Q05", "query": "My job never leaves the pending state", "relevant_chunk_ids": ["jobs.md#002"], "in_scope": true},
+    {"id": "Q06", "query": "Submitting a big payload gives a gateway timeout", "relevant_chunk_ids": ["jobs.md#003"], "in_scope": true},
+    {"id": "Q07", "query": "How do I avoid duplicate jobs when my client retries?", "relevant_chunk_ids": ["jobs.md#004"], "in_scope": true},
+    {"id": "Q08", "query": "My webhook endpoint is not receiving any events", "relevant_chunk_ids": ["webhooks.md#002"], "in_scope": true},
+    {"id": "Q09", "query": "pip install gives a CERTIFICATE_VERIFY_FAILED error", "relevant_chunk_ids": ["install.md#002"], "in_scope": true},
+    {"id": "Q10", "query": "How do I get the next page of results from a list endpoint?", "relevant_chunk_ids": ["pagination.md#001"], "in_scope": true},
+    {"id": "N01", "query": "What is a good recipe for chocolate cake?", "relevant_chunk_ids": [], "in_scope": false},
+    {"id": "N02", "query": "Who won the football world cup in 2018?", "relevant_chunk_ids": [], "in_scope": false},
+    {"id": "N03", "query": "How do I configure Kubernetes ingress with TLS?", "relevant_chunk_ids": [], "in_scope": false},
+    {"id": "N04", "query": "Explain how to reset my laptop BIOS password", "relevant_chunk_ids": [], "in_scope": false}
+  ]
+}

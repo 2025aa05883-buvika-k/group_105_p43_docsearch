@@ -178,3 +178,74 @@ def test_whitespace_is_normalised(retriever):
 def test_unicode_and_symbol_queries_do_not_crash(retriever):
     for q in ["¿Por qué 401?", "💥💥💥", "'; DROP TABLE jobs; --"]:
         assert retriever.search(q).hits is not None
+
+
+# ---------- lexical grounding guard (regression for the gRPC / FastAPI report from Member 3) ----------
+from src.common.schema import Chunk  # noqa: E402
+from src.retrieval.grounding import build_vocabulary, check_query, is_identifier_like, stem  # noqa: E402
+
+FASTAPI_CHUNKS = [
+    Chunk("fastapi_cors.md#001", "CORS lets a browser frontend call your FastAPI backend. Add CORSMiddleware with allow_origins.",
+          "fastapi_cors.md", "CORS"),
+    Chunk("fastapi_dependencies.md#001", "FastAPI dependency injection: declare dependencies with Depends to share logic between endpoints.",
+          "fastapi_dependencies.md", "Dependencies"),
+    Chunk("httpx_timeouts.md#001", "HTTPX raises a TimeoutException after five seconds of network inactivity.",
+          "httpx_timeouts.md", "Timeouts"),
+]
+
+
+@pytest.fixture(scope="module")
+def fastapi_retriever():
+    index = VectorIndex.build(FASTAPI_CHUNKS, HashingEmbedder())
+    return Retriever(index, min_score=0.1, default_k=3)  # permissive score threshold: only the guard can reject
+
+
+def test_grpc_fastapi_query_is_not_confident(fastapi_retriever):
+    """Reported bug: the product name FastAPI pulled in FastAPI chunks although gRPC is not in the docs."""
+    result = fastapi_retriever.search("Why do we use gRPC over FASTAPI in microservices?")
+    assert result.top_score >= 0.1          # the embedding side alone WOULD have answered
+    assert not result.confident
+    assert result.relevant_hits == []
+    assert result.reason == "unsupported_identifier"
+    assert "gRPC" in result.unknown_terms
+
+
+def test_graphql_variant_is_also_rejected(fastapi_retriever):
+    assert not fastapi_retriever.search("Why do we use GraphQL over FastAPI?").confident
+
+
+REAL_CHUNKS = Path(__file__).resolve().parents[1] / "data" / "processed" / "chunks.jsonl"
+EVAL_QUERIES = Path(__file__).resolve().parents[1] / "eval" / "retrieval_queries.json"
+
+
+@pytest.mark.skipif(not (REAL_CHUNKS.exists() and EVAL_QUERIES.exists()), reason="real corpus / eval set not present")
+def test_guard_on_real_corpus_blocks_no_in_scope_question_and_catches_reported_cases():
+    """The guard needs a realistically sized vocabulary (a 3-chunk toy corpus would block valid questions)."""
+    vocab = build_vocabulary(load_chunks(REAL_CHUNKS))
+    queries = json.loads(EVAL_QUERIES.read_text(encoding="utf-8"))["queries"]
+    blocked_in_scope = [q["id"] for q in queries if q["in_scope"] and not check_query(q["query"], vocab).ok]
+    assert blocked_in_scope == []
+    for q in queries:
+        if q["id"] in {"N04", "N05"}:  # the gRPC / GraphQL regression cases
+            assert not check_query(q["query"], vocab).ok
+
+
+def test_guard_can_be_disabled(fastapi_retriever):
+    r = Retriever(fastapi_retriever.index, min_score=0.1, grounding_guard=False).search("Why do we use gRPC over FastAPI?")
+    assert r.grounding is None and r.confident
+
+
+def test_reason_below_threshold(fastapi_retriever):
+    r = Retriever(fastapi_retriever.index, min_score=0.99).search("CORS frontend backend")
+    assert r.reason == "below_threshold" and not r.confident
+
+
+def test_identifier_detection_and_stemming():
+    assert is_identifier_like("gRPC") and is_identifier_like("OAuth2") and is_identifier_like("my_func")
+    assert not is_identifier_like("Django") and not is_identifier_like("FASTAPI") and not is_identifier_like("errors")
+    assert stem("errors") == stem("error") and stem("timeouts") == stem("timeout") and stem("retries") == "retry"
+
+
+def test_query_without_content_words_is_left_to_the_score_threshold():
+    vocab = build_vocabulary(FASTAPI_CHUNKS)
+    assert check_query("how do i", vocab).ok

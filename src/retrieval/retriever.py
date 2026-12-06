@@ -19,6 +19,7 @@ from pathlib import Path
 from src.common import config
 from src.common.schema import Chunk
 from src.retrieval.embedder import Embedder
+from src.retrieval.grounding import GroundingReport, build_vocabulary, check_query
 from src.retrieval.index import VectorIndex
 
 MAX_QUERY_CHARS = 1000
@@ -42,6 +43,19 @@ class RetrievalResult:
     hits: list[RetrievedChunk]       # top-k, raw (useful for debugging / evaluation)
     threshold: float
     latency_ms: float
+    grounding: GroundingReport | None = None   # lexical guard result (None = guard disabled)
+
+    @property
+    def unknown_terms(self) -> tuple[str, ...]:
+        """Query terms that never appear in the approved docs (e.g. ('gRPC', 'microservices'))."""
+        return self.grounding.unknown_terms if self.grounding else ()
+
+    @property
+    def reason(self) -> str:
+        """'ok' | 'unsupported_identifier' | 'mostly_unknown_terms' | 'below_threshold'."""
+        if self.grounding and not self.grounding.ok:
+            return self.grounding.reason
+        return "ok" if any(h.score >= self.threshold for h in self.hits) else "below_threshold"
 
     @property
     def top_score(self) -> float:
@@ -49,7 +63,10 @@ class RetrievalResult:
 
     @property
     def relevant_hits(self) -> list[RetrievedChunk]:
-        """Hits at or above the threshold. Empty list => the docs do not cover this question."""
+        """Hits at or above the threshold. Empty list => the docs do not cover this question.
+        Also empty when the grounding guard flags terms that the docs never mention."""
+        if self.grounding and not self.grounding.ok:
+            return []
         return [h for h in self.hits if h.score >= self.threshold]
 
     @property
@@ -58,10 +75,15 @@ class RetrievalResult:
 
 
 class Retriever:
-    def __init__(self, index: VectorIndex, min_score: float = config.MIN_SCORE, default_k: int = config.TOP_K):
+    def __init__(self, index: VectorIndex, min_score: float = config.MIN_SCORE, default_k: int = config.TOP_K,
+                 grounding_guard: bool = config.GROUNDING_GUARD,
+                 max_unknown_ratio: float = config.MAX_UNKNOWN_RATIO):
         self.index = index
         self.min_score = min_score
         self.default_k = default_k
+        self.grounding_guard = grounding_guard
+        self.max_unknown_ratio = max_unknown_ratio
+        self._vocab = build_vocabulary(index.chunks) if grounding_guard else frozenset()
 
     @classmethod
     def from_dir(cls, index_dir: str | Path, embedder: Embedder, **kwargs) -> "Retriever":
@@ -89,4 +111,5 @@ class Retriever:
         pairs = self.index.search(query, k)
         latency_ms = (time.perf_counter() - start) * 1000
         hits = [RetrievedChunk(rank=i, score=s, chunk=c) for i, (c, s) in enumerate(pairs, start=1)]
-        return RetrievalResult(query=query, hits=hits, threshold=threshold, latency_ms=latency_ms)
+        grounding = check_query(query, self._vocab, self.max_unknown_ratio) if self.grounding_guard else None
+        return RetrievalResult(query=query, hits=hits, threshold=threshold, latency_ms=latency_ms, grounding=grounding)

@@ -1,0 +1,326 @@
+{
+ "_note": "Real-corpus evaluation set (data/processed/chunks.jsonl). In-scope questions are paraphrased, not copied from the docs. Gold chunk ids were picked by reading chunk headings/text: re-check any you doubt. N04/N05 are the gRPC/GraphQL regression cases reported by Member 3.",
+ "queries": [
+  {
+   "id": "Q01",
+   "query": "My browser blocks requests from my frontend to my FastAPI backend",
+   "relevant_chunk_ids": [
+    "fastapi_cors.md#001",
+    "fastapi_cors.md#005"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q02",
+   "query": "How do I return a 404 to the client when an item does not exist?",
+   "relevant_chunk_ids": [
+    "fastapi_handling_errors.md#002",
+    "fastapi_handling_errors.md#004"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q03",
+   "query": "How can I change the JSON that is sent back when request validation fails?",
+   "relevant_chunk_ids": [
+    "fastapi_handling_errors.md#009",
+    "fastapi_handling_errors.md#010"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q04",
+   "query": "My breakpoints are ignored when I start the app, how do I debug it?",
+   "relevant_chunk_ids": [
+    "fastapi_debugging.md#002",
+    "fastapi_debugging.md#005"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q05",
+   "query": "How do I send an email after the response has already been returned?",
+   "relevant_chunk_ids": [
+    "fastapi_background_tasks.md#002",
+    "fastapi_background_tasks.md#004"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q06",
+   "query": "What does CORS preflight mean and how is it handled?",
+   "relevant_chunk_ids": [
+    "fastapi_cors.md#008"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q07",
+   "query": "How do endpoints share common logic such as a database session?",
+   "relevant_chunk_ids": [
+    "fastapi_dependencies.md#002",
+    "fastapi_dependencies.md#003"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q08",
+   "query": "The process dies and nobody brings it back up, how should restarts be handled?",
+   "relevant_chunk_ids": [
+    "fastapi_deployment_concepts.md#017",
+    "fastapi_deployment_concepts.md#018"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q09",
+   "query": "How many worker processes should I run for my API server?",
+   "relevant_chunk_ids": [
+    "fastapi_server_workers.md#002",
+    "fastapi_server_workers.md#003"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q10",
+   "query": "How do I package my API with several workers inside a container?",
+   "relevant_chunk_ids": [
+    "fastapi_server_workers.md#009"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q11",
+   "query": "Pydantic says my value is not a valid integer, what does that mean?",
+   "relevant_chunk_ids": [
+    "pydantic_validation_errors.md#052",
+    "pydantic_validation_errors.md#053"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q12",
+   "query": "Pydantic reports that a required field is missing",
+   "relevant_chunk_ids": [
+    "pydantic_validation_errors.md#067"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q13",
+   "query": "How do I make a model reject unknown extra fields?",
+   "relevant_chunk_ids": [
+    "pydantic_models.md#012",
+    "pydantic_models.md#013",
+    "pydantic_validation_errors.md#038"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q14",
+   "query": "What exception does Pydantic raise when data is invalid and what does it contain?",
+   "relevant_chunk_ids": [
+    "pydantic_models.md#028",
+    "pydantic_models.md#029"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q15",
+   "query": "How do I write a check that runs on a single field?",
+   "relevant_chunk_ids": [
+    "pydantic_validators.md#002",
+    "pydantic_validators.md#003"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q16",
+   "query": "My HTTP client gives up when the server is slow to answer",
+   "relevant_chunk_ids": [
+    "httpx_timeouts.md#001",
+    "httpx_timeouts.md#002"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q17",
+   "query": "How do I give connect and read different time limits?",
+   "relevant_chunk_ids": [
+    "httpx_timeouts.md#004",
+    "httpx_timeouts.md#005"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q18",
+   "query": "How do I send many requests at the same time without blocking?",
+   "relevant_chunk_ids": [
+    "httpx_async.md#002",
+    "httpx_async.md#003"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q19",
+   "query": "Which exception should I catch when a request fails on the network?",
+   "relevant_chunk_ids": [
+    "httpx_exceptions.md#002",
+    "httpx_exceptions.md#003"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q20",
+   "query": "How do I raise an error automatically for 4xx and 5xx responses?",
+   "relevant_chunk_ids": [
+    "httpx_quickstart.md#011"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q21",
+   "query": "How do I put the server behind Nginx?",
+   "relevant_chunk_ids": [
+    "uvicorn_deployment.md#008",
+    "uvicorn_deployment.md#009"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q22",
+   "query": "The client IP I see is wrong when the app runs behind a proxy",
+   "relevant_chunk_ids": [
+    "uvicorn_deployment.md#016",
+    "uvicorn_deployment.md#017"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q23",
+   "query": "How do I make the server restart when I edit my code?",
+   "relevant_chunk_ids": [
+    "uvicorn_settings.md#005",
+    "uvicorn_settings.md#006",
+    "uvicorn_settings.md#007"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q24",
+   "query": "import faiss fails with a missing swigfaiss module",
+   "relevant_chunk_ids": [
+    "faiss_wiki_troubleshooting.md#005"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q25",
+   "query": "My program hangs when Faiss and pybind11 are used together",
+   "relevant_chunk_ids": [
+    "faiss_wiki_troubleshooting.md#013",
+    "faiss_wiki_troubleshooting.md#014"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q26",
+   "query": "Faiss rejects my numpy integer argument",
+   "relevant_chunk_ids": [
+    "faiss_wiki_troubleshooting.md#015"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q27",
+   "query": "Which index gives exact results without compression?",
+   "relevant_chunk_ids": [
+    "faiss_wiki_indexes.md#004",
+    "faiss_wiki_indexes.md#005"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "Q28",
+   "query": "How do I install Faiss with conda?",
+   "relevant_chunk_ids": [
+    "faiss_install.md#001",
+    "faiss_install.md#002",
+    "faiss_install.md#003"
+   ],
+   "in_scope": true
+  },
+  {
+   "id": "N01",
+   "query": "What is a good recipe for chocolate cake?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N02",
+   "query": "Who won the football world cup in 2018?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N03",
+   "query": "Explain how to reset my laptop BIOS password",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N04",
+   "query": "Why do we use gRPC over FastAPI in microservices?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N05",
+   "query": "Why do we use GraphQL over FastAPI?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N06",
+   "query": "How do I deploy FastAPI to AWS Lambda with Terraform?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N07",
+   "query": "Should I use Django or FastAPI for my startup?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N08",
+   "query": "How do I connect FastAPI to a PostgreSQL database with SQLAlchemy?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N09",
+   "query": "How do I add OAuth2 login with Google to my FastAPI app?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N10",
+   "query": "How do I configure Kubernetes ingress with TLS?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N11",
+   "query": "How do I fine-tune a language model with PyTorch?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  },
+  {
+   "id": "N12",
+   "query": "What is the price of a Redis cluster on AWS?",
+   "relevant_chunk_ids": [],
+   "in_scope": false
+  }
+ ]
+}

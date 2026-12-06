@@ -20,4 +20,8 @@ EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM
 TOP_K = int(os.getenv("TOP_K", "4"))
 # Cosine-similarity cut-off below which we treat the question as "not in the docs".
 # Calibrate with scripts/eval_retrieval.py on the REAL corpus; do not trust this default.
-MIN_SCORE = float(os.getenv("MIN_SCORE", "0.35"))
+MIN_SCORE = float(os.getenv("MIN_SCORE", "0.40"))
+
+# Lexical grounding guard (src/retrieval/grounding.py): reject questions whose key terms never appear in the docs.
+GROUNDING_GUARD = os.getenv("GROUNDING_GUARD", "1") not in {"0", "false", "False", ""}
+MAX_UNKNOWN_RATIO = float(os.getenv("MAX_UNKNOWN_RATIO", "0.5"))

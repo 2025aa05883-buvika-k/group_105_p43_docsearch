@@ -24,7 +24,8 @@ The embedding model (~90 MB) downloads automatically on first run (internet need
 ```bash
 python -m scripts.build_index --sample                 # build index from the synthetic dev corpus
 python -m scripts.build_index                          # build from data/processed/chunks.jsonl (real corpus)
-python -m scripts.search_cli "Why do I get a 401 error?"
+python -m scripts.search_cli "How do I fix CORS errors in FastAPI?"
+python -m scripts.eval_grounding                       # offline check of the lexical grounding guard
 python -m scripts.eval_retrieval --queries eval/retrieval_queries.json \
     --models sentence-transformers/all-MiniLM-L6-v2 BAAI/bge-small-en-v1.5 --compare-section
 pytest -q                                              # unit tests (offline)

@@ -20,14 +20,19 @@ def format_result(result) -> str:
     lines = [f"Query: {result.query}"]
     lines.append(
         f"Top score: {result.top_score:.3f} | threshold: {result.threshold:.2f} | "
-        f"latency: {result.latency_ms:.1f} ms | confident: {result.confident}"
+        f"latency: {result.latency_ms:.1f} ms | confident: {result.confident} | reason: {result.reason}"
     )
+    if result.unknown_terms:
+        lines.append(f"Terms not found anywhere in the approved docs: {', '.join(result.unknown_terms)}")
     for h in result.hits:
-        mark = "*" if h.score >= result.threshold else " "
+        mark = "*" if h.score >= result.threshold and result.confident else " "
         lines.append(f" {mark} #{h.rank} score={h.score:.3f}  {h.chunk.chunk_id}  {h.chunk.citation()}")
         lines.append(f"      {h.chunk.text[:140]}{'...' if len(h.chunk.text) > 140 else ''}")
     if not result.confident:
-        lines.append("  -> NOT FOUND in the approved documentation (all scores below threshold)")
+        why = {"below_threshold": "all scores below threshold",
+               "unsupported_identifier": "the question names a term the docs never mention",
+               "mostly_unknown_terms": "most of the question's terms never appear in the docs"}.get(result.reason, result.reason)
+        lines.append(f"  -> NOT FOUND in the approved documentation ({why})")
     return "\n".join(lines)
 
 

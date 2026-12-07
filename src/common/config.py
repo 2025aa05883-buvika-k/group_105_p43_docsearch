@@ -25,3 +25,7 @@ MIN_SCORE = float(os.getenv("MIN_SCORE", "0.40"))
 # Lexical grounding guard (src/retrieval/grounding.py): reject questions whose key terms never appear in the docs.
 GROUNDING_GUARD = os.getenv("GROUNDING_GUARD", "1") not in {"0", "false", "False", ""}
 MAX_UNKNOWN_RATIO = float(os.getenv("MAX_UNKNOWN_RATIO", "0.5"))
+
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "").strip().rstrip("/")
+LLM_MODEL = os.getenv("LLM_MODEL", "").strip()
+LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()

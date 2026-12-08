@@ -5,9 +5,21 @@ Project number: ((5239 + 5467 + 5883 + 5403) mod 50) + 1 = (21,992 mod 50) + 1 =
 
 | Member | Name | Reg. No. | Responsibility | Source files | Tests / artifact | Commit IDs | Video timestamp |
 |---|---|---|---|---|---|---|---|
-| 1 | Danish | [ ] | Collect, clean, chunk docs | `src/ingestion/` | [ ] | [ ] | [ ] |
+| 1 | Danish | 2025AA05467| Collect, clean, chunk docs | `src/ingestion/` (`sources.py`, `fetch_docs.py`, `cleaner.py`, `chunker.py`, `pipeline.py`), `data/raw/`, `data/processed/chunks.jsonl`, `docs/approved_sources.md` | `tests/test_ingestion.py` (8/8 passing); `data/processed/chunks.jsonl` (468 chunks, 21 docs) | `341f942` (PR #1) | [mm:ss–mm:ss] |
 | 2 | Buvika (KAREKE BUVIKA) | 2025AA05883 | Embeddings, FAISS index, retrieval, not-found threshold | `src/retrieval/` (incl. `grounding.py`), `scripts/build_index.py`, `scripts/search_cli.py`, `scripts/eval_retrieval.py`, `scripts/eval_grounding.py` | `tests/test_retrieval.py`; `eval/retrieval_queries.json`; `evidence/retrieval/eval_*.md`, `grounding_*.md` | [ ] | [ ] |
 | 3 | Anant (confirm) | [ ] | RAG prompt, citations, grounded answer | `src/rag/` | [ ] | [ ] | [ ] |
 | 4 | Smita | [ ] | Chat loop, multi-turn context, errors, end-to-end tests, submission | `src/chat/` | [ ] | [ ] | [ ] |
 
 Each member also needs: one cross-module review (who reviewed whose code, link to PR/comments) and an individual AI-use declaration.
+
+---
+
+### Member 1 (Danish) — Cross-Module Review & AI-Use Declaration
+
+- **Cross-module review:** Reviewed Member 3's RAG PR #3 (`src/rag/answer.py`, `tests/test_rag_answer.py`): https://github.com/2025aa05883-buvika-k/group_105_p43_docsearch/pull/3#pullrequestreview-6240761457  
+  *Findings:* Identified contract mismatch between `answer_from_docs()` (`passage_id`-only) and `tests/test_rag_answer.py` (`passage_id` + `quote`), suggested stripping markdown code fences before `json.loads()` for local models (`qwen2.5:7b`), and flagged the `tothe` typo in `SYSTEM_PROMPT`.
+- **AI-use declaration:**
+  - **Tool:** Antigravity (Google DeepMind AI coding assistant)
+  - **Purpose:** Designing and implementing the document ingestion/chunking pipeline, test suite, and source registry for P43.
+  - **Parts assisted:** `src/ingestion/*`, `tests/test_ingestion.py`, `docs/approved_sources.md`, and cross-module review notes.
+  - **What I changed, tested, and verified:** Aligned `chunker.py` (`build_chunks`) and `pipeline.py` with `src/common/schema.py` (`Chunk`, `save_chunks`, `load_chunks`), resolved MkDocs admonition indentation and heading-only section bugs on the downloaded docs, executed `python -m src.ingestion.fetch_docs` (21/21 docs), `python -m src.ingestion.pipeline` (468 chunks), and `python -m unittest tests/test_ingestion.py -v` (8/8 passing), and manually reviewed PR #3 on GitHub.

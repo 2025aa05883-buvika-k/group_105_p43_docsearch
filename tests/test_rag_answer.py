@@ -24,11 +24,11 @@ class GroundedAnswerTests(unittest.TestCase):
 
     def test_uses_only_relevant_hits_and_renders_citation_from_metadata(self):
         complete = Mock(return_value=json.dumps({
-            "excerpts": [{"passage_id": "P1", "quote": "Set a read timeout."}]
+            "excerpts": [{"passage_id": "P1"}]
         }))
         self.assertEqual(
             answer_from_docs(self.result, complete=complete),
-            f"Set a read timeout.\n\n{self.chunk.citation()} {self.chunk.url}",
+            f"{self.chunk.text}\n\n{self.chunk.citation()} {self.chunk.url}",
         )
         _, payload = complete.call_args.args
         self.assertEqual(json.loads(payload), {
@@ -36,29 +36,21 @@ class GroundedAnswerTests(unittest.TestCase):
             "passages": [{"id": "P1", "text": self.chunk.text}],
         })
 
-    def test_quote_must_match_the_selected_passage(self):
-        answer_chunk = Chunk(
-            "timeouts#2",
-            "You can disable timeouts by setting timeout=None.",
-            "httpx_timeouts.md",
-            "Setting and disabling timeouts",
-            "https://www.python-httpx.org/advanced/timeouts/",
+    def test_multiple_passage_ids_return_their_original_text_and_urls(self):
+        second = Chunk(
+            "exceptions#1",
+            "A read timeout raises ReadTimeout.",
+            "httpx_exceptions.md",
+            "Exception classes",
+            "https://www.python-httpx.org/exceptions/",
         )
-        self.result.query = "How do I disable timeouts?"
-        self.result.relevant_hits.append(SimpleNamespace(chunk=answer_chunk))
-        quote = answer_chunk.text
+        self.result.relevant_hits.append(SimpleNamespace(chunk=second))
+        complete = Mock(return_value='{"excerpts": [{"passage_id": "P1"}, {"passage_id": "P2"}]}')
 
-        wrong_id = Mock(return_value=json.dumps({
-            "excerpts": [{"passage_id": "P1", "quote": quote}]
-        }))
-        self.assertEqual(answer_from_docs(self.result, complete=wrong_id), NOT_FOUND)
-
-        correct_id = Mock(return_value=json.dumps({
-            "excerpts": [{"passage_id": "P2", "quote": quote}]
-        }))
         self.assertEqual(
-            answer_from_docs(self.result, complete=correct_id),
-            f"{quote}\n\n{answer_chunk.citation()} {answer_chunk.url}",
+            answer_from_docs(self.result, complete=complete),
+            f"{self.chunk.text}\n\n{self.chunk.citation()} {self.chunk.url}\n\n"
+            f"{second.text}\n\n{second.citation()} {second.url}",
         )
 
     def test_low_confidence_skips_model(self):
@@ -69,12 +61,12 @@ class GroundedAnswerTests(unittest.TestCase):
         complete.assert_not_called()
 
     def test_invalid_or_unsupported_replies_fail_closed(self):
-        supported = {"passage_id": "P1", "quote": "Set a read timeout."}
+        supported = {"passage_id": "P1"}
         for reply in (
             "bad JSON",
             '{"excerpts": []}',
             json.dumps({"excerpts": [{**supported, "passage_id": "P2"}]}),
-            json.dumps({"excerpts": [{**supported, "quote": "Invented repair."}]}),
+            json.dumps({"excerpts": [{"passage_id": 1}]}),
             json.dumps({"excerpts": [supported, {}]}),
             json.dumps({"excerpts": [supported], "answer": "Unverified prose"}),
         ):

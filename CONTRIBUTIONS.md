@@ -23,3 +23,14 @@ Each member also needs: one cross-module review (who reviewed whose code, link t
   - **Purpose:** Designing and implementing the document ingestion/chunking pipeline, test suite, and source registry for P43.
   - **Parts assisted:** `src/ingestion/*`, `tests/test_ingestion.py`, `docs/approved_sources.md`, and cross-module review notes.
   - **What I changed, tested, and verified:** Aligned `chunker.py` (`build_chunks`) and `pipeline.py` with `src/common/schema.py` (`Chunk`, `save_chunks`, `load_chunks`), resolved MkDocs admonition indentation and heading-only section bugs on the downloaded docs, executed `python -m src.ingestion.fetch_docs` (21/21 docs), `python -m src.ingestion.pipeline` (468 chunks), and `python -m unittest tests/test_ingestion.py -v` (8/8 passing), and manually reviewed PR #3 on GitHub.
+
+ ### Member 3 (Anant Jalota) - Cross module Review and AI use declaration. 
+- **Cross-module review:** Reviewed Member 2's retrieval (`src/retrieval.py`): https://github.com/2025aa05883-buvika-k/group_105_p43_docsearch
+  *Findings:* Reported a false positive case ("Why do we use gRPC over FastAPI in microservices?") which was not expected to have response generated or the confident flag as True. Member 2 identified and performed the fix (also covered in demo) - PR request 2 https://github.com/2025aa05883-buvika-k/group_105_p43_docsearch/tree/task2_fixes where the grounding guard was added which would make the responses from LLM be based off the confident chunks. 
+
+- **AI-use declaration**
+  - **Tool:** ChatGPT/Codex (OpenAI)
+  - **Purpose:** Learning and Designing: test script and model setup, defining system prompt and ideas to resolve the false positive cases and citation capturing.
+  - **Parts assisted:** src/rag/model.py, tests/test_rag_answer.py, src/rag/answer.py - took the structure of code of the test script, inspiration to come up with an apt System prompt, fetch citation location and url. 
+  - **What I changed, tested, and verified:** I refined the system prompt to resolve technical challenge including the output format in src/answer.py. 
+Based on this, I added restructured the test cases script and updated the output format in tests/test_rag_answer.py. 

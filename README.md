@@ -45,3 +45,36 @@ _To be completed from real test results (D4)._
 
 ## Team ownership
 See `CONTRIBUTIONS.md`.
+
+
+## Run — conversational application (Member 4)
+
+Build the real FAISS index first (the embedding model downloads on first use):
+
+```bash
+python -m scripts.build_index
+python -m src.chat.cli
+```
+
+The chat commands are `/help`, `/history`, `/reset`, and `/quit`. Conversation history
+is held in memory for the lifetime of the CLI process; `/reset` clears the current
+session. Follow-up questions are made standalone by adding the previous standalone
+retrieval query before calling `Retriever.search()`, as required by
+`docs/interface_contract.md`.
+
+The chat layer calls the existing `Retriever.search(query)` and
+`answer_from_docs(retrieval_result)` interfaces. It does not duplicate retrieval
+thresholds, FAISS logic, or the RAG prompt. The RAG module currently returns
+verbatim supporting excerpts with citations rather than a separately composed
+natural-language summary; the chat layer displays that output unchanged.
+
+### Member 4 tests
+
+```bash
+pytest -q tests/test_chat.py tests/test_e2e.py
+```
+
+These tests use deterministic fakes for retrieval/model calls. They validate chat
+orchestration, session isolation, follow-up query construction, citation display,
+not-found handling, and controlled service failures. Also run the complete suite
+and a real manual conversation after installing dependencies and configuring `.env`.

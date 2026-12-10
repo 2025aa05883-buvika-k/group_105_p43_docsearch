@@ -42,7 +42,7 @@ def run_pipeline(
     overlap_chars: int = 180,
     min_chars: int = 150,
 ) -> list[Chunk]:
-    """Build chunks from ``raw_dir``, save to ``output_path``, and validate via ``load_chunks``."""
+    """Build chunks from raw_dir, save to output_path, and validate with load_chunks."""
     chunks = build_chunks(
         raw_dir=raw_dir,
         max_chars=max_chars,

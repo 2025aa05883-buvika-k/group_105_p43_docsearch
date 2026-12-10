@@ -1,8 +1,7 @@
-"""Approved technical documentation source registry for P43.
+"""Approved technical documentation sources for P43.
 
-Every document listed here is an official, publicly available open-source
-manual or API/troubleshooting page. This registry is the single source of truth
-for both ``src/ingestion/fetch_docs.py`` and ``docs/approved_sources.md``.
+Every document listed here is an official open-source manual or API/troubleshooting
+page, shared between fetch_docs.py and docs/approved_sources.md.
 """
 
 from dataclasses import dataclass

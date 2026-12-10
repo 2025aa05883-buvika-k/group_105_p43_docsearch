@@ -10,13 +10,13 @@ import urllib.request
 
 try:
     import certifi
-except ImportError:  # pragma: no cover - optional fallback to system certs
+except ImportError:
     certifi = None
 
 from src.ingestion.sources import APPROVED_SOURCES, DocSource
 
 DEFAULT_RAW_DIR = Path("data/raw")
-USER_AGENT = "P43-TechDoc-Ingestion/1.0 (+https://github.com/bits-conv-ai)"
+USER_AGENT = "P43-TechDoc-Ingestion/1.0 (+https://github.com/2025aa05883-buvika-k/group_105_p43_docsearch)"
 
 
 def _build_ssl_context() -> ssl.SSLContext:
@@ -31,11 +31,7 @@ def fetch_source(
     force: bool = False,
     timeout: int = 20,
 ) -> tuple[bool, str]:
-    """Download one approved documentation file if missing or forced.
-
-    Returns:
-        Tuple of ``(success, status_message)``.
-    """
+    """Download one approved documentation file if missing or forced; returns (success, message)."""
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / source.local_filename
 

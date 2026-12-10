@@ -12,4 +12,3 @@ Rules: `chunk_id` unique + stable, `text` non-empty. Use `src/common/schema.py` 
 Suggested chunk size: ~150–300 words, split on headings first, small overlap; keep code snippets with their explanation.
 Record every source (name, URL, licence, date fetched) in `docs/approved_sources.md`.
 
-Replace the placeholder below with real code — this file is a stub, not an implementation.

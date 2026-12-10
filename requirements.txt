@@ -3,4 +3,3 @@ faiss-cpu>=1.8
 sentence-transformers>=3.0
 python-dotenv>=1.0
 pytest>=8.0
-# Member 3 will add the LLM client here (e.g. google-generativeai / groq / openai / ollama)

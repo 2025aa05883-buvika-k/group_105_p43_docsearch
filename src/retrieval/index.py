@@ -1,13 +1,14 @@
-"""FAISS vector index over documentation chunks (Member 2).
+"""FAISS vector index over documentation chunks.
 
-Design choices (justify these in the report, D2):
-  * IndexFlatIP on L2-normalised vectors  ->  exact cosine-similarity search.
-    A documentation set of a few hundred to a few thousand chunks is tiny, so exact search
-    takes milliseconds; approximate indexes (IVF / HNSW) would add tuning and recall loss for no gain.
-  * The chunk metadata is saved NEXT TO the FAISS file, so an index directory is self-contained
-    and row i of the FAISS index always maps to chunks[i].
-  * A fingerprint of the chunk texts + the embedding model name is stored, so a stale index
-    (docs changed, or a different model) is detected at load time instead of silently giving wrong answers.
+Design choices:
+  * IndexFlatIP on L2-normalised vectors performs exact cosine-similarity search.
+    For a corpus of a few hundred to a few thousand chunks, exact search takes
+    milliseconds without IVF/HNSW tuning overhead or recall loss.
+  * Chunk metadata is persisted alongside the FAISS file so an index directory is
+    self-contained and row i of the FAISS index always maps to chunks[i].
+  * A SHA-256 fingerprint of chunk IDs/texts plus the embedding model name and
+    dimension is stored in meta.json so stale or mismatched indexes fail fast at
+    load time instead of silently returning invalid scores.
 """
 from __future__ import annotations
 
@@ -15,16 +16,25 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
-
-import faiss
-import numpy as np
+from typing import TYPE_CHECKING, Any
 
 from src.common.schema import Chunk, chunk_from_dict
 from src.retrieval.embedder import Embedder
 
+if TYPE_CHECKING:
+    import faiss
+
 INDEX_FILE = "index.faiss"
 META_FILE = "meta.json"
 CHUNKS_FILE = "chunks.jsonl"
+
+
+def _require_faiss():
+    try:
+        import faiss as _faiss
+    except ImportError as exc:  # pragma: no cover
+        raise ImportError("Install faiss-cpu: pip install -r requirements.txt") from exc
+    return _faiss
 
 
 class IndexNotFoundError(FileNotFoundError):
@@ -32,17 +42,18 @@ class IndexNotFoundError(FileNotFoundError):
 
 
 class IndexMismatchError(RuntimeError):
-    """Raised when a saved index was built with a different model / settings than the one supplied."""
+    """Raised when a saved index was built with a different model or corpus than expected."""
 
 
 def embedding_text(chunk: Chunk, include_section: bool = True) -> str:
-    """Text that gets embedded. Prefixing the heading path gives the model useful topical context."""
+    """Format chunk text for embedding; prefixing the heading path adds topical context."""
     if include_section and chunk.section:
         return f"{chunk.section}\n{chunk.text}"
     return chunk.text
 
 
 def fingerprint(chunks: list[Chunk]) -> str:
+    """Compute a deterministic 16-hex-char fingerprint over chunk IDs and text."""
     h = hashlib.sha256()
     for c in chunks:
         h.update(c.chunk_id.encode())
@@ -56,14 +67,14 @@ def fingerprint(chunks: list[Chunk]) -> str:
 class VectorIndex:
     embedder: Embedder
     chunks: list[Chunk]
-    faiss_index: faiss.Index
+    faiss_index: Any
     include_section: bool = True
 
-    # ---------- build ----------
     @classmethod
     def build(cls, chunks: list[Chunk], embedder: Embedder, include_section: bool = True) -> "VectorIndex":
         if not chunks:
             raise ValueError("Cannot build an index from zero chunks")
+        faiss = _require_faiss()
         vecs = embedder.encode_documents([embedding_text(c, include_section) for c in chunks])
         if vecs.shape != (len(chunks), embedder.dim):
             raise RuntimeError(f"Unexpected embedding shape {vecs.shape}, expected {(len(chunks), embedder.dim)}")
@@ -71,17 +82,16 @@ class VectorIndex:
         index.add(vecs)
         return cls(embedder=embedder, chunks=list(chunks), faiss_index=index, include_section=include_section)
 
-    # ---------- query ----------
     def search(self, query: str, k: int) -> list[tuple[Chunk, float]]:
-        """Return up to k (chunk, cosine_score) pairs, best first."""
+        """Return up to k (chunk, cosine_score) pairs, ordered highest score first."""
         k = min(k, len(self.chunks))
         qvec = self.embedder.encode_queries([query])
         scores, rows = self.faiss_index.search(qvec, k)
         # FAISS pads with -1 when fewer than k results exist.
         return [(self.chunks[r], float(s)) for s, r in zip(scores[0], rows[0]) if r != -1]
 
-    # ---------- persistence ----------
     def save(self, directory: str | Path) -> Path:
+        faiss = _require_faiss()
         d = Path(directory)
         d.mkdir(parents=True, exist_ok=True)
         faiss.write_index(self.faiss_index, str(d / INDEX_FILE))
@@ -101,6 +111,7 @@ class VectorIndex:
 
     @classmethod
     def load(cls, directory: str | Path, embedder: Embedder) -> "VectorIndex":
+        faiss = _require_faiss()
         d = Path(directory)
         if not (d / INDEX_FILE).exists() or not (d / META_FILE).exists():
             raise IndexNotFoundError(

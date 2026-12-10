@@ -1,40 +1,47 @@
+"""OpenAI-compatible LLM client supporting local Ollama and API-based providers."""
+from __future__ import annotations
+
 import json
-import os
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from src.common import config  # loads the local .env file when available
+from src.common import config
 
 
 class AnswerGenerationError(RuntimeError):
-    """The model service could not be used. The chat layer can show an error."""
+    """Raised when the configured LLM service cannot be reached or returns an invalid reply."""
 
 
 def request_completion(system_prompt: str, user_payload: str) -> str:
+    """Send a deterministic (temperature=0) chat-completion request to the configured LLM."""
+    try:
+        llm_cfg = config.validate_llm_config()
+    except ValueError as exc:
+        raise AnswerGenerationError(str(exc)) from exc
 
-    base_url = config.LLM_BASE_URL
-    model = config.LLM_MODEL
-    key = config.LLM_API_KEY
-
-    if not all((base_url, model, key)):
-        raise AnswerGenerationError("Set LLM_BASE_URL, LLM_MODEL, and LLM_API_KEY in .env.")
-    
     body = {
-        "model": model,
+        "model": llm_cfg.model,
+        "temperature": 0,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_payload},
         ],
     }
     request = Request(
-        f"{base_url}/chat/completions",
+        f"{llm_cfg.base_url}/chat/completions",
         data=json.dumps(body).encode("utf-8"),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {llm_cfg.api_key}",
+            "Content-Type": "application/json",
+        },
         method="POST",
     )
     try:
-        with urlopen(request, timeout=120) as response:
+        with urlopen(request, timeout=llm_cfg.timeout_seconds) as response:
             completion = json.load(response)
         content = completion["choices"][0]["message"]["content"]
-    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
-        raise AnswerGenerationError("Could not read a reply from the model service.") from exc
+    except (HTTPError, URLError, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        raise AnswerGenerationError(
+            f"Could not read a reply from LLM provider '{llm_cfg.provider}'."
+        ) from exc
     return content if isinstance(content, str) else ""

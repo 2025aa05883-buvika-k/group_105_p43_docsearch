@@ -1,0 +1,354 @@
+[2026-12-10T16:13:17] You: How do I return a 404 error with HTTPException in FastAPI?
+[2026-12-10T16:13:28] 
+Assistant: ### Override the `HTTPException` error handler
+The same way, you can override the `HTTPException` handler.
+
+For example, you could want to return a plain text response instead of JSON for these errors:
+
+[Code example reference: `../../docs_src/handling_errors/tutorial004.py hl[3:4,9:11,25]`]
+**Note | technical details:**
+
+You could also use `from starlette.responses import PlainTextResponse`.
+
+**FastAPI** provides the same `starlette.responses` as `fastapi.responses` just as a convenience for you, the developer. But most of the available responses come directly from Starlette.
+
+**Warning:**
+
+Have in mind that the `RequestValidationError` contains the information of the file name and line where the validation error happens so that you can show it in your logs with the relevant information if you want to.
+
+But that means that if you just convert it to a string and return that information directly, you could be leaking a bit of information about your system, that's why here the code extracts and shows each error independently.
+
+[fastapi_handling_errors.md — Handling Errors > Override the default exception handlers > Override the `HTTPException` error handler] https://fastapi.tiangolo.com/tutorial/handling-errors/
+[2026-12-10T16:13:28] [reason: ok]
+[2026-12-10T16:13:28] You: /reset
+[2026-12-10T16:13:28] Conversation context cleared.
+[2026-12-10T16:13:28] You: How do I configure read timeouts or disable timeouts in HTTPX?
+[2026-12-10T16:13:29] 
+Assistant: ## Fine tuning the configuration
+
+HTTPX also allows you to specify the timeout behavior in more fine grained detail.
+
+There are four different types of timeouts that may occur. These are **connect**,
+**read**, **write**, and **pool** timeouts.
+
+* The **connect** timeout specifies the maximum amount of time to wait until
+a socket connection to the requested host is established. If HTTPX is unable to connect
+within this time frame, a `ConnectTimeout` exception is raised.
+* The **read** timeout specifies the maximum duration to wait for a chunk of
+data to be received (for example, a chunk of the response body). If HTTPX is
+unable to receive data within this time frame, a `ReadTimeout` exception is raised.
+* The **write** timeout specifies the maximum duration to wait for a chunk of
+data to be sent (for example, a chunk of the request body). If HTTPX is unable
+to send data within this time frame, a `WriteTimeout` exception is raised.
+* The **pool** timeout specifies the maximum duration to wait for acquiring
+a connection from the connection pool. If HTTPX is unable to acquire a connection
+within this time frame, a `PoolTimeout` exception is raised. A related
+configuration here is the maximum number of allowable connections in the
+connection pool, which is configured by the `limits` argument.
+
+You can configure the timeout behavior for any of these values...
+
+[httpx_timeouts.md — Fine tuning the configuration] https://www.python-httpx.org/advanced/timeouts/
+
+You can configure the timeout behavior for any of these values...
+
+```python
+# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+
+response = client.get('http://example.com/')
+```
+
+[httpx_timeouts.md — Fine tuning the configuration] https://www.python-httpx.org/advanced/timeouts/
+
+## Setting a default timeout on a client
+
+You can set a timeout on a client instance, which results in the given
+`timeout` being used as the default for requests made with this client:
+
+```python
+client = httpx.Client()              # Use a default 5s timeout everywhere.
+client = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.
+client = httpx.Client(timeout=None)  # Disable all timeouts by default.
+```
+
+[httpx_timeouts.md — Setting a default timeout on a client] https://www.python-httpx.org/advanced/timeouts/
+[2026-12-10T16:13:29] [reason: ok]
+[2026-12-10T16:13:29] You: /reset
+[2026-12-10T16:13:29] Conversation context cleared.
+[2026-12-10T16:13:29] You: How do I configure CORS in FastAPI?
+[2026-12-10T16:13:29] 
+Assistant: ## Use `CORSMiddleware`
+You can configure it in your **FastAPI** application using the `CORSMiddleware`.
+
+* Import `CORSMiddleware`.
+* Create a list of allowed origins (as strings).
+* Add it as a "middleware" to your **FastAPI** application.
+
+You can also specify whether your backend allows:
+
+* Credentials (Authorization headers, Cookies, etc).
+* Specific HTTP methods (`POST`, `PUT`) or all of them with the wildcard `"*"`.
+* Specific HTTP headers or all of them with the wildcard `"*"`.
+
+[Code example reference: `../../docs_src/cors/tutorial001.py hl[2,6:11,13:19]`]
+The default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.
+
+The following arguments are supported:
+
+[fastapi_cors.md — CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`] https://fastapi.tiangolo.com/tutorial/cors/
+[2026-12-10T16:13:29] [reason: ok]
+[2026-12-10T16:13:29] You: How do I allow credentials with it?
+[2026-12-10T16:13:30] [search query used: How do I configure CORS in FastAPI? Follow-up: How do I allow credentials with it?]
+[2026-12-10T16:13:30] 
+Assistant: ## Use `CORSMiddleware`
+You can configure it in your **FastAPI** application using the `CORSMiddleware`.
+
+* Import `CORSMiddleware`.
+* Create a list of allowed origins (as strings).
+* Add it as a "middleware" to your **FastAPI** application.
+
+You can also specify whether your backend allows:
+
+* Credentials (Authorization headers, Cookies, etc).
+* Specific HTTP methods (`POST`, `PUT`) or all of them with the wildcard `"*"`.
+* Specific HTTP headers or all of them with the wildcard `"*"`.
+
+[Code example reference: `../../docs_src/cors/tutorial001.py hl[2,6:11,13:19]`]
+The default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.
+
+The following arguments are supported:
+
+[fastapi_cors.md — CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`] https://fastapi.tiangolo.com/tutorial/cors/
+
+The following arguments are supported:
+
+* `allow_origins` - A list of origins that should be permitted to make cross-origin requests. E.g. `['https://example.org', 'https://www.example.org']`. You can use `['*']` to allow any origin.
+* `allow_origin_regex` - A regex string to match against origins that should be permitted to make cross-origin requests. e.g. `'https://.*\.example\.org'`.
+* `allow_methods` - A list of HTTP methods that should be allowed for cross-origin requests. Defaults to `['GET']`. You can use `['*']` to allow all standard methods.
+* `allow_headers` - A list of HTTP request headers that should be supported for cross-origin requests. Defaults to `[]`. You can use `['*']` to allow all headers. The `Accept`, `Accept-Language`, `Content-Language` and `Content-Type` headers are always allowed for [simple CORS requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests).
+* `allow_credentials` - Indicate that cookies should be supported for cross-origin requests. Defaults to `False`.
+
+None of `allow_origins`, `allow_methods` and `allow_headers` can be set to `['*']` if `allow_credentials` is set to `True`. All of them must be [explicitly specified](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards).
+
+[fastapi_cors.md — CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`] https://fastapi.tiangolo.com/tutorial/cors/
+[2026-12-10T16:13:30] [reason: ok]
+[2026-12-10T16:13:30] You: /reset
+[2026-12-10T16:13:30] Conversation context cleared.
+[2026-12-10T16:13:30] You: Why do we use gRPC over FastAPI in microservices?
+[2026-12-10T16:13:30] 
+Assistant: not found in the approved documentation
+[2026-12-10T16:13:30] [reason: unsupported_identifier]
+[2026-12-10T16:13:30] You: /reset
+[2026-12-10T16:13:30] Conversation context cleared.
+[2026-12-10T16:13:30] You:    
+[2026-12-10T16:13:30] Assistant: Please enter a question.
+[2026-12-10T16:13:30] You: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+[2026-12-10T16:13:30] Assistant: Your question is too long (maximum 1000 characters).
+[2026-12-10T16:13:30] You: What is dependency injection?
+[2026-12-10T16:13:31] 
+Assistant: ## What is "Dependency Injection"
+**"Dependency Injection"** means, in programming, that there is a way for your code (in this case, your *path operation functions*) to declare things that it requires to work and use: "dependencies".
+
+And then, that system (in this case **FastAPI**) will take care of doing whatever is needed to provide your code with those needed dependencies ("inject" the dependencies).
+
+This is very useful when you need to:
+
+* Have shared logic (the same code logic again and again).
+* Share database connections.
+* Enforce security, authentication, role requirements, etc.
+* And many other things...
+
+All these, while minimizing code repetition.
+
+[fastapi_dependencies.md — Dependencies > What is "Dependency Injection"] https://fastapi.tiangolo.com/tutorial/dependencies/
+[2026-12-10T16:13:31] [reason: ok]
+[2026-12-10T16:13:31] You: /reset
+[2026-12-10T16:13:31] Conversation context cleared.
+[2026-12-10T16:13:31] You: Who won the FIFA World Cup in 2026?
+[2026-12-10T16:13:31] 
+Assistant: not found in the approved documentation
+[2026-12-10T16:13:31] [reason: mostly_unknown_terms]
+[2026-12-10T16:13:31] You: What changed in Pydantic v3 about BaseModel?
+[2026-12-10T16:13:40] 
+Assistant: not found in the approved documentation
+[2026-12-10T16:13:40] [reason: ok]
+[2026-12-10T16:13:40] You: /quit
+[2026-12-10T16:23:55] You: How do I return a 404 error with HTTPException in FastAPI?
+[2026-12-10T16:24:02] 
+Assistant: ### Override the `HTTPException` error handler
+The same way, you can override the `HTTPException` handler.
+
+For example, you could want to return a plain text response instead of JSON for these errors:
+
+[Code example reference: `../../docs_src/handling_errors/tutorial004.py hl[3:4,9:11,25]`]
+**Note | technical details:**
+
+You could also use `from starlette.responses import PlainTextResponse`.
+
+**FastAPI** provides the same `starlette.responses` as `fastapi.responses` just as a convenience for you, the developer. But most of the available responses come directly from Starlette.
+
+**Warning:**
+
+Have in mind that the `RequestValidationError` contains the information of the file name and line where the validation error happens so that you can show it in your logs with the relevant information if you want to.
+
+But that means that if you just convert it to a string and return that information directly, you could be leaking a bit of information about your system, that's why here the code extracts and shows each error independently.
+
+[fastapi_handling_errors.md — Handling Errors > Override the default exception handlers > Override the `HTTPException` error handler] https://fastapi.tiangolo.com/tutorial/handling-errors/
+[2026-12-10T16:24:02] [reason: ok]
+[2026-12-10T16:24:02] You: /reset
+[2026-12-10T16:24:02] Conversation context cleared.
+[2026-12-10T16:24:02] You: How do I configure read timeouts or disable timeouts in HTTPX?
+[2026-12-10T16:24:03] 
+Assistant: ## Fine tuning the configuration
+
+HTTPX also allows you to specify the timeout behavior in more fine grained detail.
+
+There are four different types of timeouts that may occur. These are **connect**,
+**read**, **write**, and **pool** timeouts.
+
+* The **connect** timeout specifies the maximum amount of time to wait until
+a socket connection to the requested host is established. If HTTPX is unable to connect
+within this time frame, a `ConnectTimeout` exception is raised.
+* The **read** timeout specifies the maximum duration to wait for a chunk of
+data to be received (for example, a chunk of the response body). If HTTPX is
+unable to receive data within this time frame, a `ReadTimeout` exception is raised.
+* The **write** timeout specifies the maximum duration to wait for a chunk of
+data to be sent (for example, a chunk of the request body). If HTTPX is unable
+to send data within this time frame, a `WriteTimeout` exception is raised.
+* The **pool** timeout specifies the maximum duration to wait for acquiring
+a connection from the connection pool. If HTTPX is unable to acquire a connection
+within this time frame, a `PoolTimeout` exception is raised. A related
+configuration here is the maximum number of allowable connections in the
+connection pool, which is configured by the `limits` argument.
+
+You can configure the timeout behavior for any of these values...
+
+[httpx_timeouts.md — Fine tuning the configuration] https://www.python-httpx.org/advanced/timeouts/
+
+You can configure the timeout behavior for any of these values...
+
+```python
+# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+
+response = client.get('http://example.com/')
+```
+
+[httpx_timeouts.md — Fine tuning the configuration] https://www.python-httpx.org/advanced/timeouts/
+
+## Setting a default timeout on a client
+
+You can set a timeout on a client instance, which results in the given
+`timeout` being used as the default for requests made with this client:
+
+```python
+client = httpx.Client()              # Use a default 5s timeout everywhere.
+client = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.
+client = httpx.Client(timeout=None)  # Disable all timeouts by default.
+```
+
+[httpx_timeouts.md — Setting a default timeout on a client] https://www.python-httpx.org/advanced/timeouts/
+[2026-12-10T16:24:03] [reason: ok]
+[2026-12-10T16:24:03] You: /reset
+[2026-12-10T16:24:03] Conversation context cleared.
+[2026-12-10T16:24:03] You: How do I configure CORS in FastAPI?
+[2026-12-10T16:24:03] 
+Assistant: ## Use `CORSMiddleware`
+You can configure it in your **FastAPI** application using the `CORSMiddleware`.
+
+* Import `CORSMiddleware`.
+* Create a list of allowed origins (as strings).
+* Add it as a "middleware" to your **FastAPI** application.
+
+You can also specify whether your backend allows:
+
+* Credentials (Authorization headers, Cookies, etc).
+* Specific HTTP methods (`POST`, `PUT`) or all of them with the wildcard `"*"`.
+* Specific HTTP headers or all of them with the wildcard `"*"`.
+
+[Code example reference: `../../docs_src/cors/tutorial001.py hl[2,6:11,13:19]`]
+The default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.
+
+The following arguments are supported:
+
+[fastapi_cors.md — CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`] https://fastapi.tiangolo.com/tutorial/cors/
+[2026-12-10T16:24:03] [reason: ok]
+[2026-12-10T16:24:03] You: How do I allow credentials with it?
+[2026-12-10T16:24:04] [search query used: How do I configure CORS in FastAPI? Follow-up: How do I allow credentials with it?]
+[2026-12-10T16:24:04] 
+Assistant: ## Use `CORSMiddleware`
+You can configure it in your **FastAPI** application using the `CORSMiddleware`.
+
+* Import `CORSMiddleware`.
+* Create a list of allowed origins (as strings).
+* Add it as a "middleware" to your **FastAPI** application.
+
+You can also specify whether your backend allows:
+
+* Credentials (Authorization headers, Cookies, etc).
+* Specific HTTP methods (`POST`, `PUT`) or all of them with the wildcard `"*"`.
+* Specific HTTP headers or all of them with the wildcard `"*"`.
+
+[Code example reference: `../../docs_src/cors/tutorial001.py hl[2,6:11,13:19]`]
+The default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.
+
+The following arguments are supported:
+
+[fastapi_cors.md — CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`] https://fastapi.tiangolo.com/tutorial/cors/
+
+The following arguments are supported:
+
+* `allow_origins` - A list of origins that should be permitted to make cross-origin requests. E.g. `['https://example.org', 'https://www.example.org']`. You can use `['*']` to allow any origin.
+* `allow_origin_regex` - A regex string to match against origins that should be permitted to make cross-origin requests. e.g. `'https://.*\.example\.org'`.
+* `allow_methods` - A list of HTTP methods that should be allowed for cross-origin requests. Defaults to `['GET']`. You can use `['*']` to allow all standard methods.
+* `allow_headers` - A list of HTTP request headers that should be supported for cross-origin requests. Defaults to `[]`. You can use `['*']` to allow all headers. The `Accept`, `Accept-Language`, `Content-Language` and `Content-Type` headers are always allowed for [simple CORS requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests).
+* `allow_credentials` - Indicate that cookies should be supported for cross-origin requests. Defaults to `False`.
+
+None of `allow_origins`, `allow_methods` and `allow_headers` can be set to `['*']` if `allow_credentials` is set to `True`. All of them must be [explicitly specified](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards).
+
+[fastapi_cors.md — CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`] https://fastapi.tiangolo.com/tutorial/cors/
+[2026-12-10T16:24:04] [reason: ok]
+[2026-12-10T16:24:04] You: /reset
+[2026-12-10T16:24:04] Conversation context cleared.
+[2026-12-10T16:24:04] You: Why do we use gRPC over FastAPI in microservices?
+[2026-12-10T16:24:04] 
+Assistant: not found in the approved documentation
+[2026-12-10T16:24:04] [reason: unsupported_identifier]
+[2026-12-10T16:24:04] You: /reset
+[2026-12-10T16:24:04] Conversation context cleared.
+[2026-12-10T16:24:04] You:    
+[2026-12-10T16:24:04] Assistant: Please enter a question.
+[2026-12-10T16:24:04] You: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+[2026-12-10T16:24:04] Assistant: Your question is too long (maximum 1000 characters).
+[2026-12-10T16:24:04] You: What is dependency injection?
+[2026-12-10T16:24:05] 
+Assistant: ## What is "Dependency Injection"
+**"Dependency Injection"** means, in programming, that there is a way for your code (in this case, your *path operation functions*) to declare things that it requires to work and use: "dependencies".
+
+And then, that system (in this case **FastAPI**) will take care of doing whatever is needed to provide your code with those needed dependencies ("inject" the dependencies).
+
+This is very useful when you need to:
+
+* Have shared logic (the same code logic again and again).
+* Share database connections.
+* Enforce security, authentication, role requirements, etc.
+* And many other things...
+
+All these, while minimizing code repetition.
+
+[fastapi_dependencies.md — Dependencies > What is "Dependency Injection"] https://fastapi.tiangolo.com/tutorial/dependencies/
+[2026-12-10T16:24:05] [reason: ok]
+[2026-12-10T16:24:05] You: /reset
+[2026-12-10T16:24:05] Conversation context cleared.
+[2026-12-10T16:24:05] You: Who won the FIFA World Cup in 2026?
+[2026-12-10T16:24:05] 
+Assistant: not found in the approved documentation
+[2026-12-10T16:24:05] [reason: mostly_unknown_terms]
+[2026-12-10T16:24:05] You: What changed in Pydantic v3 about BaseModel?
+[2026-12-10T16:24:05] 
+Assistant: not found in the approved documentation
+[2026-12-10T16:24:05] [reason: ok]
+[2026-12-10T16:24:05] You: /quit

@@ -12,9 +12,14 @@ from src.rag.model import AnswerGenerationError
 from src.retrieval import InvalidQueryError
 
 MAX_INPUT_CHARS = 1000
-# Only explicit continuations or referring words count as follow-ups.
-FOLLOW_UP_START = re.compile(r"^(?:and|also|then|what about|how about|what if|why does that|why is that)\b", re.I)
-PRONOUN_ONLY = re.compile(r"\b(it|its|this|that|they|them|those|these|same)\b", re.I)
+FOLLOW_UP_START = re.compile(
+    r"^(?:and\b|also\b|what about\b|how about\b|then\b|why\b|"
+    r"what if\b|does it\b|can it\b|is it\b|will it\b|"
+    r"how do i\b|how can i\b|what happens\b|where is\b|"
+    r"which one\b|that\b|this\b|it\b|those\b|these\b)",
+    re.IGNORECASE,
+)
+PRONOUN_ONLY = re.compile(r"\b(it|this|that|they|them|those|these|there|same)\b", re.I)
 
 
 def validate_user_input(value: object) -> str:
@@ -83,15 +88,13 @@ class ChatService:
             answer = "The answer-generation service is temporarily unavailable. Please try again later."
             session.add_user(question)
             session.add_assistant(answer)
-            if retrieval_query == question:
-                session.last_standalone_query = question
+            session.last_standalone_query = retrieval_query
             return ChatTurn(question, retrieval_query, answer, "generation_error", False)
         except (FileNotFoundError, RuntimeError, OSError):
             answer = "The documentation search service is temporarily unavailable. Please try again later."
             session.add_user(question)
             session.add_assistant(answer)
-            if retrieval_query == question:
-                session.last_standalone_query = question
+            session.last_standalone_query = retrieval_query
             return ChatTurn(question, retrieval_query, answer, "retrieval_error", False)
 
         if not isinstance(answer, str) or not answer.strip():
@@ -99,9 +102,7 @@ class ChatService:
 
         session.add_user(question)
         session.add_assistant(answer)
-        # Keep only a fresh, answered question as the topic, so context never chains or sticks.
-        if retrieval_query == question:
-            session.last_standalone_query = "" if answer == NOT_FOUND else question
+        session.last_standalone_query = retrieval_query
 
         reason = getattr(result, "reason", "ok")
         # RAG returns verbatim source excerpts followed by [source — section] citations.

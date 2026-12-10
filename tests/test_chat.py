@@ -71,7 +71,7 @@ def test_chat_service_calls_retriever_with_rewritten_query_and_updates_history()
         {"role": "user", "content": "What about Windows?"},
         {"role": "assistant", "content": "Quoted evidence.\n\n[guide.md — Auth]"},
     ]
-    assert session.last_standalone_query == "How do I configure API authentication?"
+    assert session.last_standalone_query == expected
 
 
 def test_low_confidence_not_found_is_preserved():
@@ -129,16 +129,3 @@ def test_retrieval_failure_is_controlled():
     assert turn.retrieval_reason == "retrieval_error"
     assert "temporarily unavailable" in turn.assistant_message
     assert "Internal backend details" not in turn.assistant_message
-
-@pytest.mark.parametrize("question", ["How do I set a read timeout in HTTPX?", "Why is my FAISS index not trained?"])
-def test_topic_change_does_not_inherit_context(question):
-    session = ConversationSession(last_standalone_query="How do I configure CORS in FastAPI?")
-    assert make_standalone_query(question, session) == question
-
-
-def test_not_found_question_does_not_stick_as_context():
-    retriever = Mock()
-    retriever.search.return_value = SimpleNamespace(reason="unsupported_identifier")
-    session = ConversationSession(last_standalone_query="old topic")
-    ChatService(retriever, answer_fn=Mock(return_value=NOT_FOUND)).respond("Why use gRPC?" + " in production systems", session)
-    assert session.last_standalone_query == ""

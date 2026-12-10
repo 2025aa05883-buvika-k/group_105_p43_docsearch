@@ -24,10 +24,32 @@ application displays those excerpts unchanged.
 
 ## Follow-up handling
 
-A message is a follow-up if it starts with a continuation ("and", "what about"), contains a
-referring word ("it", "them", "this") or has at most three words. The last fresh, answered
-question is added as context. Context is not chained, and a not-found fresh question clears it.
+The retriever requires a standalone question. When a message is elliptical (for
+example, "What about Windows?" or "Why does that happen?"), the service prepends
+the previous standalone retrieval query and then appends the new follow-up. A new
+self-contained question is sent to retrieval unchanged. Only the last standalone
+query is used as retrieval context; the full user/assistant transcript remains
+available in the session for `/history`.
 
-## Run and verify
+## Run locally
 
-See `README.md`. Transcripts are saved with `python -m src.chat.cli --log <file>`.
+1. Install `requirements.txt`.
+2. Copy `.env.example` to `.env` and configure the LLM endpoint/model/key.
+3. Build the real semantic index: `python -m scripts.build_index`.
+4. Start the chat: `python -m src.chat.cli`.
+5. Run tests: `pytest -q`.
+
+The test suite in this development environment could not be executed because
+`faiss-cpu` is not installed and package installation is unavailable offline.
+Python syntax compilation succeeded. Run the tests in the project virtual
+environment before treating them as passing evidence.
+
+## Manual verification still required
+
+- Start the CLI with the real index and configured LLM.
+- Run five in-scope questions including one follow-up sequence.
+- Run an out-of-scope question and an empty input.
+- Capture actual transcripts/screenshots and record pass/fail results.
+- Confirm the model endpoint returns expected JSON for the Member 3 prompt.
+- Add the real commit ID, cross-module review, and video timestamp to
+  `CONTRIBUTIONS.md`.

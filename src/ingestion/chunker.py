@@ -11,9 +11,9 @@ from src.ingestion.sources import APPROVED_SOURCES, SOURCES_BY_FILENAME, DocSour
 
 try:
     from src.common.schema import Chunk
-except ImportError:  # Standalone fallback when src/common/schema.py is absent
+except ImportError:  # fallback if run outside the main repo
     @dataclass(frozen=True)
-    class Chunk:  # type: ignore[no-redef]
+    class Chunk:
         chunk_id: str
         text: str
         source: str
@@ -32,10 +32,10 @@ _FENCE_OPEN_RE = re.compile(r"^```")
 
 
 def _split_into_sections(markdown_text: str, default_section: str) -> list[tuple[str, str]]:
-    """Split cleaned Markdown into ``(section_breadcrumb, body)`` pairs.
+    """Split cleaned Markdown into (section_breadcrumb, body) pairs.
 
-    Heading detection ignores ``#`` comments inside fenced code blocks, and skips
-    heading-only wrapper sections while still updating ``heading_stack``.
+    Ignores # comments inside fenced code blocks and skips heading-only
+    wrapper sections while keeping their titles in heading_stack.
     """
     sections: list[tuple[str, str]] = []
     heading_stack: list[tuple[int, str]] = []
@@ -141,7 +141,7 @@ def _hard_wrap_words(text: str, max_chars: int) -> list[str]:
 
 
 def _split_oversized_block(block: str, max_chars: int) -> list[str]:
-    """Split a single block that exceeds ``max_chars`` along line or sentence boundaries."""
+    """Split a single block that exceeds max_chars along line or sentence boundaries."""
     if len(block) <= max_chars:
         return [block]
 
@@ -193,7 +193,7 @@ def _split_oversized_block(block: str, max_chars: int) -> list[str]:
 
 
 def _tail_overlap_blocks(blocks: list[str], overlap_chars: int) -> list[str]:
-    """Select trailing non-fenced prose blocks up to ``overlap_chars`` for context continuity."""
+    """Pick trailing non-fenced prose blocks up to overlap_chars for continuity."""
     if overlap_chars <= 0 or not blocks:
         return []
 
@@ -220,7 +220,7 @@ def chunk_markdown(
     overlap_chars: int = 180,
     min_chars: int = 150,
 ) -> list[tuple[str, str]]:
-    """Clean and split Markdown into ``(section_breadcrumb, chunk_text)`` pairs."""
+    """Clean and split Markdown into (section_breadcrumb, chunk_text) pairs."""
     if max_chars <= 0:
         raise ValueError("max_chars must be positive")
     if overlap_chars < 0 or overlap_chars >= max_chars:
@@ -287,7 +287,7 @@ def chunk_document(
     overlap_chars: int = 180,
     min_chars: int = 150,
 ) -> list[Chunk]:
-    """Produce contract-compliant :class:`Chunk` objects for an approved :class:`DocSource`."""
+    """Build Chunk objects matching the shared schema for an approved DocSource."""
     section_chunks = chunk_markdown(
         raw_text,
         default_section=source.title,
@@ -313,7 +313,7 @@ def build_chunks(
     overlap_chars: int = 180,
     min_chars: int = 150,
 ) -> list[Chunk]:
-    """Read approved docs from ``raw_dir``, clean them, and return heading-aware chunks."""
+    """Read approved docs from raw_dir, clean them, and return heading-aware chunks."""
     if not raw_dir.exists():
         raise FileNotFoundError(f"Raw documentation directory not found: {raw_dir}")
 

@@ -1,6 +1,9 @@
-"""Custom exceptions for the conversational chat layer."""
-from __future__ import annotations
+"""Exceptions and safe user-facing error messages for the chat layer."""
+
+
+class ChatError(RuntimeError):
+    """Base exception for controlled chat-layer failures."""
 
 
 class ChatInputError(ValueError):
-    """Raised when user input is missing, non-textual, or exceeds length limits."""
+    """Raised when user input is empty, non-text or too long."""

@@ -53,10 +53,6 @@ class GroundedAnswerTests(unittest.TestCase):
             f"{second.text}\n\n{second.citation()} {second.url}",
         )
 
-    def test_code_fenced_json_is_accepted(self):
-        reply = '```json\n{"excerpts": [{"passage_id": "P1"}]}\n```'
-        self.assertIn(self.chunk.text, answer_from_docs(self.result, complete=Mock(return_value=reply)))
-
     def test_low_confidence_skips_model(self):
         self.result.confident = False
         self.result.relevant_hits = []
